@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 200 200" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">SchneiOS logo</title>
+  <desc id="desc">An angular white S within two dark cyan concentric rings.</desc>
+  <!-- Static central mark from the jacekschneider.com project, supplied at
+       http://127.0.0.1:9000/. Original geometry and colors; no surrounding
+       circuitry, animation, glow filters, scripts, or external resources. -->
+  <circle cx="200" cy="200" r="92" fill="#0b1c2b" stroke="#00d9ff" stroke-width="1.6"/>
+  <circle cx="200" cy="200" r="73" fill="#0e2635" stroke="#28516a" stroke-width="1.6"/>
+  <path d="M239 155H177L158 174V191L177 210H220V226H161V245H226L245 226V208L226 189H183V174H239Z" fill="#f4f8ff" stroke="#91edff" stroke-width="0.6"/>
+</svg>

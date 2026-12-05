@@ -1,12 +1,16 @@
 <p align="left">
-  <img src="SchneiOS.png" alt="SchneiOS Logo" width="220">
+  <img src="assets/schneios-logo.svg" alt="SchneiOS logo — an angular S inside cyan rings" width="180" height="180">
 </p>
 
 # SchneiOS
 
-A yocto based project used to build SchneiOS images.
+**Embedded Linux. Built for your hardware.**
+
+SchneiOS is a custom embedded Linux distribution built with Yocto/OpenEmbedded,
+bringing tailored Linux images to hardware across vendors and custom designs
+worldwide, demonstrated on Raspberry Pi and Xilinx platforms.
 
 Supported platforms are:
 
-- raspberrypi4
-- zynq 7010-1C
+- Raspberry Pi 4
+- Zynq-7010-1C
