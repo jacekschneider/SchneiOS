@@ -60,10 +60,16 @@ RUN usermod -aG sudo schneios-creator && \
 
 USER schneios-creator
 
+# Suppress Ubuntu's interactive sudo hint after the OE configuration output.
+RUN touch /home/schneios-creator/.hushlogin
+
 ENV OE_CORE=/project/layers/openembedded-core
-ENV BUILD_DIR=/project/build
+ENV BUILD_DIR=/work/build
 ENV TEMPLATECONF=$OE_CORE/meta/conf/templates/default
 
-RUN echo 'source "$OE_CORE/oe-init-build-env"' >> /home/schneios-creator/.bashrc
+WORKDIR /work
 
-ENTRYPOINT ["bash", "-lc", "mkdir -p /work/build && cp -a /project/build/. /work/build/ && exec bash"]
+# Copy configuration only, never host build outputs or caches. Keep command
+# arguments intact so the same entrypoint supports interactive and smoke checks.
+ENTRYPOINT ["bash", "-lc", "mkdir -p \"$BUILD_DIR/conf\" && cp -a /project/build/conf/. \"$BUILD_DIR/conf/\" && exec \"$@\"", "--"]
+CMD ["bash"]

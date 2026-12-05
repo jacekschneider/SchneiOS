@@ -122,26 +122,32 @@ The current Dockerfile defines the non-root user `schneios-creator`, source dire
 
 ### Build sequence (Docker only)
 
-Use the repository's verified Docker build/run scripts or documented Docker commands if available. Before building the image, ensure the recursive submodules are initialized at the intended revisions. The following host-side commands are a starting point, not a substitute for inspecting the actual Dockerfile, entrypoint, mounts and repository instructions:
+**Use `./tools/run.sh` for all build tests**, including metadata parsing, dry runs, task reruns and full image builds. It manages the project Docker image, non-root user, source mounts and persistent caches. Do not substitute ad hoc `docker build`/`docker run` commands for this launcher. If the launcher fails, diagnose and repair it within the Docker-only constraints.
 
 ```sh
-git submodule update --init --recursive
-docker version
-docker build -t schneios-creator:local .
+./tools/run.sh
 ```
 
-Launch that image with the project-defined entrypoint, source/workspace mounts and persistent download/sstate volumes as appropriate. Confirm that the container sees the exact recursive submodule checkout under the expected paths; do not use unrelated source copies or stale dependencies baked into an earlier image. If the Dockerfile copies source into the image rather than mounting it, rebuild after updating the source or gitlinks. Do not blindly override the entrypoint. Use the normal non-root build user and verify the working directory and configuration.
+The launcher rebuilds the image when its inputs change; use `--rebuild` to invoke the builder explicitly. It sources `oe-init-build-env` directly in the container command and opens at `/work/build`. The full source checkout remains available at `/project`. Submodules may be initialized from the host after startup, but must be at the intended revisions before build tests. Preserve local work and follow the submodule checks in section 5. If OE initialization failed because dependencies were missing, initialize them on the host and restart the launcher.
 
-**Inside the running SchneiOS Docker container only**, use the repository's verified build scripts or initialize the OE build environment if the entrypoint has not already done so. Select an actual configured image target. The following commands illustrate the in-container workflow; replace placeholders with discovered values:
+**Inside the running container**, enter the writable build directory before running BitBake. Select an actual configured image target; replace placeholders with discovered values:
 
 ```sh
-source <oe-core>/oe-init-build-env <build-directory>
+cd "$BUILDDIR"
 bitbake-layers show-layers
 bitbake-layers show-appends
 bitbake -p
 bitbake -n <image-target>
 bitbake <image-target>
 ```
+
+For automated checks, pass a command through the same launcher; OE is initialized before the command runs:
+
+```sh
+./tools/run.sh -- bitbake -p
+```
+
+The launcher shares `/work/build` and refreshes its configuration on entry. Do not launch another test against that workspace while a build is running.
 
 Inspect `bitbake -e <image-target>` selectively when needed to confirm `MACHINE`, `DISTRO`, providers, image formats and build dependencies. Avoid logging environment secrets. Use the actual configured multiconfig target syntax (e.g. `mc:fsbl-fw:<target>`) only after discovering it. Build the full image and required boot artifacts, not just a single successful recipe.
 

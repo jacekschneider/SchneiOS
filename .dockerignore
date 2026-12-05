@@ -1,0 +1,3 @@
+# Sources, Git history and build outputs are bind-mounted at runtime.
+**
+!Dockerfile
