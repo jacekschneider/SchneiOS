@@ -14,3 +14,10 @@ Supported platforms are:
 
 - Raspberry Pi 4
 - Zynq-7010-1C
+
+## License
+
+Project-owned content is licensed under [MITNC-1.1](LICENSE). Separately
+licensed files and third-party components retain their own license terms and
+notices. Previously published versions remain available under their original
+licenses. MITNC-1.1 is source-available and is not an OSI open-source license.
