@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y \
     debianutils \
     diffstat \
     file \
-    fonts-dejavu-mono \
     gawk \
     gcc \
     git \
@@ -27,7 +26,6 @@ RUN apt-get update && apt-get install -y \
     texinfo \
     unzip \
     wget \
-    xterm \
     xz-utils \
     zstd \
     sudo \
