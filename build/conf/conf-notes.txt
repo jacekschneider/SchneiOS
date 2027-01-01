@@ -4,11 +4,11 @@
   \___ \ / __| '_ \| '_ \ / _ \ | |  | |\___ \ 
   ____) | (__| | | | | | |  __/ | |__| |____) |
  |_____/ \___|_| |_|_| |_|\___|_|\____/|_____/ 
-                                                                                   
-                           
+                                                                                                             
 You can now run: 
 
 MACHINE=rpi4-schneios
+MACHINE=qemuarm64
   bitbake schneios-image-core
   bitbake schneios-image-core -c populate_sdk
   bitbake schneios-update-bundle
