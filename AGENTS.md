@@ -8,6 +8,7 @@ build environment, `build/conf/` and dependency pins. The project-owned
 ## Making changes
 
 - Keep solutions minimal and readable by eliminating unnecessary lines of code.
+- Always license SchneiOS recipes under MITNC 1.1 and preserve third-party software licenses.
 - Work on a task branch or isolated worktree. Check status in the parent and
   affected submodules first. Preserve local edits and follow child repository
   instructions. For general maintenance, check existing issues and PRs, establish
