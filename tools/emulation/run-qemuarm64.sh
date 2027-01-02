@@ -2,6 +2,11 @@
 set -eu
 
 params="-m 4096"
+# SLIRP otherwise advertises an IPv6 gateway even on IPv4-only hosts.
+if ! ip -6 route show default 2>/dev/null | grep -q '^default'; then
+    params="$params -set netdev.net0.ipv6=off"
+fi
+
 if [ -n "${DISPLAY:-}" ]; then
     display=gtk
     # Keep the existing USB tablet and share only the text clipboard.
