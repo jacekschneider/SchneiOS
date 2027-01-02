@@ -13,7 +13,7 @@ if [ -n "${DISPLAY:-}" ]; then
     display=novga
     export FONTCONFIG_PATH=/etc/fonts
     params="$params -device virtio-gpu-pci -display gtk,show-cursor=on,zoom-to-fit=off"
-    bootparams="$bootparams video=Virtual-1:1280x720@60"
+    bootparams="$bootparams video=Virtual-1:1920x1080@60"
     # Keep the existing USB tablet and share only the text clipboard.
     params="$params -device virtio-serial-pci"
     params="$params -chardev qemu-vdagent,id=clipboard,clipboard=on,mouse=off"
