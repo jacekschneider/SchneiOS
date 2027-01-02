@@ -1,4 +1,18 @@
 #!/bin/sh
-runqemu qemuarm64 schneios-image-core slirp snapshot \
-qemuparams="-m 4096" \
-bootparams="vconsole.font=latarcyrheb-sun32 SYSTEMD_COLORS=1 systemd.show_status=yes"
+set -eu
+
+params="-m 4096"
+if [ -n "${DISPLAY:-}" ]; then
+    display=gtk
+    # Keep the existing USB tablet and share only the text clipboard.
+    params="$params -device virtio-serial-pci"
+    params="$params -chardev qemu-vdagent,id=clipboard,clipboard=on,mouse=off"
+    params="$params -device virtserialport,chardev=clipboard,name=com.redhat.spice.0"
+else
+    # A container without X11 can still use the host terminal's copy/paste.
+    display=nographic
+fi
+
+exec runqemu qemuarm64 schneios-image-core slirp snapshot "$display" \
+    qemuparams="$params" \
+    bootparams="vconsole.font=latarcyrheb-sun32 SYSTEMD_COLORS=1 systemd.show_status=yes"
